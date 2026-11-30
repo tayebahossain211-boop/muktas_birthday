@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090e">
+<title>For Mukta — A Midnight Birthday Story</title>
+<style>
+:root{--silver:#dfe1e9;--gold:#dfc078;--muted:#b7b2a7;--bg:#09090e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#393741 0%,#19171d 38%,var(--bg) 78%);color:#f5f4f1;font-family:Georgia,"Noto Serif Bengali",serif;overflow-x:hidden}
+#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.5;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{50%{opacity:1;transform:scale(1.7)}}
+.screen{position:relative;z-index:1;min-height:100svh;display:none;align-items:center;justify-content:center;text-align:center;padding:42px 18px}
+.screen.active{display:flex}
+.inner{width:min(850px,100%);margin:auto}
+.kicker,.small{font:10px/1.8 Arial,sans-serif;letter-spacing:.28em;color:var(--muted);text-transform:uppercase}
+.lock-icon{font-size:58px;margin:24px 0 14px;filter:drop-shadow(0 0 20px #dce0f766) drop-shadow(0 0 12px #d8b66a66)}
+h1{font-size:clamp(43px,9vw,88px);font-weight:400;letter-spacing:.07em;margin:15px 0;background:linear-gradient(115deg,#858b9a,#fff 32%,#c9a85e 55%,#fff0bd 68%,#aeb3c1 88%);background-clip:text;-webkit-background-clip:text;color:transparent}
+h2{font-size:clamp(27px,5vw,43px);font-weight:400;margin:12px 0}
+.lead{font-size:clamp(16px,2.7vw,21px);line-height:1.9;color:#dedde2}
+.rule{width:100px;height:1px;background:linear-gradient(90deg,transparent,#e4e6ed 42%,#d8b66a 58%,transparent);margin:25px auto}
+.countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:30px auto}
+.time{min-width:76px;padding:17px 12px;border:1px solid #dfe2f02b;background:#ffffff09;border-radius:13px;backdrop-filter:blur(8px)}
+.num{font:clamp(27px,5vw,39px) Arial,sans-serif;display:block}
+.unit{font:9px Arial,sans-serif;letter-spacing:.15em;color:#c5b88f;display:block;margin-top:8px}
+.note{max-width:560px;margin:28px auto 0;color:#b9b7bf;font-size:14px;line-height:1.9}
+button{border:1px solid #ead8a6;border-radius:99px;padding:14px 26px;background:linear-gradient(120deg,#fff,#c8cbd5 48%,#e5c779);color:#17140d;font:12px Arial,sans-serif;letter-spacing:.1em;cursor:pointer;transition:.25s}
+button:hover{transform:translateY(-2px);box-shadow:0 10px 30px #dce0f733}
+button:disabled{opacity:.55;cursor:default;transform:none}
+#birthday{padding-top:55px;padding-bottom:55px}
+.hero-title{font-size:clamp(38px,8vw,75px)}
+.section{padding:42px 0 24px}
+.section-title{font-size:clamp(26px,5vw,39px);font-weight:400;margin:0 0 10px}
+.section-sub{font:10px Arial,sans-serif;letter-spacing:.22em;color:#c2b78f}
+.cake-area{position:relative;width:min(330px,85vw);height:250px;margin:22px auto 10px;display:flex;align-items:flex-end;justify-content:center}
+.plate{position:absolute;bottom:15px;width:100%;height:22px;border-radius:50%;background:linear-gradient(#f4f4f6,#c6a85e 55%,#e7e8ed);box-shadow:0 12px 25px #0008}
+.cake{position:absolute;bottom:28px;width:230px;height:112px;border-radius:18px 18px 25px 25px;background:linear-gradient(90deg,#777b87,#f1f1f4 25%,#d7c18a 52%,#b9bdc8 72%,#686d7a);box-shadow:inset 0 -18px 0 #858a98,0 13px 22px #0008;transition:transform 1s,opacity 1s}
+.cake:before{content:"";position:absolute;top:0;left:0;right:0;height:32px;border-radius:50%;background:linear-gradient(90deg,#f7f7f9,#c8a95f,#fff0c1,#bfc3ce,#f8f8fa);border-bottom:5px solid #aeb2be}
+.icing{position:absolute;top:22px;left:15px;right:15px;height:24px;border-radius:0 0 45% 45%;background:#f4f4f6}
+.candle{position:absolute;bottom:135px;width:10px;height:49px;border-radius:4px;background:repeating-linear-gradient(45deg,#f7f7f8 0 7px,#c6a85e 7px 13px);z-index:2}
+.flame{position:absolute;bottom:178px;width:15px;height:23px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:radial-gradient(circle at 65% 65%,#fffbe5 0 15%,#f6d77c 40%,#c58a35 75%);filter:drop-shadow(0 0 10px #ffcf75);animation:flicker .7s infinite alternate;z-index:3}
+@keyframes flicker{to{transform:rotate(-40deg) scale(.86);opacity:.8}}
+.cake.cut .cake{transform:translateX(-22px) rotate(-4deg);opacity:.75}
+.cake.cut .flame{opacity:0;animation:none}
+.cake.cut .candle{transform:translateY(-8px);opacity:.45}
+.cake-message{min-height:30px;color:#ead9a9;font-size:15px;margin:14px auto 20px}
+.letter{max-width:720px;text-align:left;margin:35px auto;padding:clamp(22px,5vw,46px);border:1px solid #dfe2f02b;border-radius:18px;background:linear-gradient(145deg,#ffffff12,#ffffff04);box-shadow:0 20px 70px #0005}
+.letter p{font-size:16px;line-height:2.05;color:#e0dfe5;margin:0 0 17px}
+.letter .highlight{color:#f1d99b}
+.sign{text-align:right;color:#f5f5f7;margin-top:28px;font-size:18px;line-height:2}
+.gift-section{padding:70px 0 35px}
+.gift-stage{position:relative;width:240px;height:230px;margin:28px auto 15px}
+.gift-box{position:absolute;bottom:15px;left:30px;width:180px;height:120px;border-radius:8px;background:linear-gradient(110deg,#7f8490,#e8e9ed 45%,#b99a55 75%,#777b87);box-shadow:0 20px 40px #0008;cursor:pointer;transition:transform .6s}
+.gift-box:before{content:"";position:absolute;left:77px;top:0;width:27px;height:100%;background:linear-gradient(90deg,#b38e45,#fff0bd,#b38e45)}
+.gift-lid{position:absolute;z-index:3;left:19px;bottom:128px;width:202px;height:36px;border-radius:7px;background:linear-gradient(110deg,#c5c8d1,#fff,#d5b66e,#9297a5);transform-origin:left bottom;transition:transform .8s}
+.gift-bow{position:absolute;z-index:4;left:93px;bottom:155px;width:55px;height:28px}
+.gift-bow:before,.gift-bow:after{content:"";position:absolute;width:29px;height:20px;border:7px solid #e8d18f;border-radius:50% 50% 10% 50%}
+.gift-bow:before{left:0;transform:rotate(25deg)}.gift-bow:after{right:0;transform:rotate(65deg)}
+.gift-box.open .gift-lid{transform:translate(-25px,-75px) rotate(-24deg)}
+.gift-box.open{transform:translateY(12px)}
+.gift-hint{color:#c6c0b2;font-size:14px;line-height:1.8}
+.doll{position:absolute;z-index:2;left:50%;bottom:75px;transform:translate(-50%,35px) scale(.3);opacity:0;transition:all 1s ease;pointer-events:none}
+.gift-box.open .doll{transform:translate(-50%,-55px) scale(1);opacity:1}
+.doll-body{position:relative;width:95px;height:112px}
+.doll-head{position:absolute;top:0;left:19px;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#ffe4cf,#d5a78e);border:2px solid #f4e3d1;box-shadow:0 3px 12px #0006}
+.doll-hair{position:absolute;top:-5px;left:15px;width:66px;height:34px;border-radius:50% 50% 35% 35%;background:linear-gradient(90deg,#44302c,#171217);z-index:2}
+.doll-hair:after{content:"";position:absolute;right:-5px;top:15px;width:17px;height:55px;border-radius:0 0 15px 15px;background:#30201f}
+.eye{position:absolute;top:28px;left:15px;width:5px;height:5px;border-radius:50%;background:#49322d;z-index:3;box-shadow:23px 0 #49322d}
+.smile{position:absolute;left:25px;top:39px;width:10px;height:5px;border-bottom:2px solid #a65c60;border-radius:50%;z-index:3}
+.doll-dress{position:absolute;top:52px;left:12px;width:72px;height:59px;background:linear-gradient(120deg,#e9eaf0,#b8bdca 55%,#d8bd78);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);border-radius:8px}
+.doll-arm{position:absolute;top:62px;left:3px;width:25px;height:9px;border-radius:9px;background:#e8c7b1;transform:rotate(25deg)}
+.doll-arm.right{left:68px;transform:rotate(-25deg)}
+.heart-gift{position:absolute;top:62px;left:50%;transform:translate(-50%,0);font-size:35px;z-index:5;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 0 9px #f4d28a);animation:heartbeat 1.2s infinite}
+@keyframes heartbeat{50%{transform:translate(-50%,0) scale(1.18)}}
+.gift-box.open .heart-gift{pointer-events:auto}
+.flower{position:fixed;top:-45px;z-index:8;pointer-events:none;font-size:24px;animation:flowerFall linear forwards;filter:drop-shadow(0 2px 6px #0007)}
+@keyframes flowerFall{to{transform:translate3d(var(--drift),110vh,0) rotate(600deg);opacity:.15}}
+footer{padding:35px 0 10px;color:#aaa59a;font:10px Arial,sans-serif;letter-spacing:.2em;text-align:center}
+@media(max-width:420px){.time{min-width:67px;padding:14px 8px}.letter p{font-size:15px}.gift-stage{transform:scale(.92)}}
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+
+<main id="locked" class="screen active">
+ <div class="inner">
+  <div class="kicker">A private birthday surprise</div><div class="lock-icon">🔒</div>
+  <div class="small">THIS SURPRISE IS LOCKED FOR</div>
+  <h1>MUKTA</h1>
+  <p class="lead">তোমার জন্য একটা ছোট্ট পৃথিবী সাজিয়ে রেখেছি।<br>সময় হওয়ার আগে এই দরজাটা খুলবে না। ♡</p>
+  <div class="rule"></div><div class="small">UNLOCKS AT 12:00 AM · BANGLADESH TIME</div>
+  <div class="countdown">
+   <div class="time"><span class="num" id="days">00</span><span class="unit">DAYS</span></div>
+   <div class="time"><span class="num" id="hours">00</span><span class="unit">HOURS</span></div>
+   <div class="time"><span class="num" id="minutes">00</span><span class="unit">MINUTES</span></div>
+   <div class="time"><span class="num" id="seconds">00</span><span class="unit">SECONDS</span></div>
+  </div>
+  <p class="note">১ ডিসেম্বর ২০২৬, রাত ১২টায় সারপ্রাইজটি নিজে থেকেই খুলে যাবে।<br>ততক্ষণ পর্যন্ত সবকিছু তোমার জন্য গোপন থাকুক।</p>
+ </div>
+</main>
+
+<main id="birthday" class="screen">
+ <div class="inner">
+  <div class="kicker">The wait is over · 01 December 2026</div>
+  <h1 class="hero-title">HAPPY BIRTHDAY</h1>
+  <h2>Mukta <span style="color:#d8b66a">♡</span></h2>
+  <p class="lead">আজকের রাতটা তোমার।<br>তোমার হাসির মতো সুন্দর হোক তোমার পুরো বছর।</p>
+  <div class="rule"></div>
+
+  <section class="section">
+   <h2 class="section-title">প্রথমে তোমার Birthday Cake</h2>
+   <div class="section-sub">MAKE A WISH · BLOW THE CANDLE · CUT THE CAKE</div>
+   <div class="cake-area">
+    <div class="plate"></div><div class="cake" id="cake"><div class="icing"></div></div>
+    <div class="candle"></div><div class="flame"></div>
+   </div>
+   <div class="cake-message" id="cakeMessage">চোখ বন্ধ করে একটা সুন্দর ইচ্ছা করো, মুক্তা।</div>
+   <button id="cutButton" type="button">CUT THE CAKE ✦</button>
+  </section>
+
+  <section class="section">
+   <h2 class="section-title">কিছু কথা, শুধু তোমার জন্য</h2>
+   <div class="section-sub">A LETTER FROM RASEL · WITH LOVE</div>
+   <article class="letter">
+    <p>প্রিয় মুক্তা,</p>
+    <p>আজকের দিনটা ক্যালেন্ডারের আর দশটা দিনের মতো নয়। আজকের দিনটা আমার কাছে বিশেষ, কারণ এই দিনেই পৃথিবীতে এসেছিলে তুমি—একজন মানুষ, যে আমার ভাবনার অনেকটা জায়গা জুড়ে আছে। তাই তোমার জন্মদিনে শুধু “শুভ জন্মদিন” বলেই থেমে যেতে ইচ্ছে করছে না। তোমাকে কিছু কথা বলতে চাই, যেগুলো হয়তো প্রতিদিন বলা হয় না, কিন্তু মনের ভেতর থেকে যায়।</p>
+    <p>জানো, মানুষের জীবনে কিছু অনুভূতি থাকে যেগুলো খুব সহজে ব্যাখ্যা করা যায় না। তোমার সঙ্গে কথা বললে, তোমার ছোট্ট কোনো মেসেজ পেলে, কিংবা তোমার কোনো সাধারণ দিনের গল্প শুনলেও আমার কাছে মুহূর্তগুলো আলাদা হয়ে ওঠে। তোমার হাসি, অভিমান, দুষ্টুমি, রাগ—সব মিলিয়েই তুমি। আর এই তোমাকেই আমি আমার কাছে ভীষণ মূল্যবান মনে করি।</p>
+    <p>আমি তোমাকে কোনো রূপকথার অসম্ভব প্রতিশ্রুতি দিতে চাই না। আমি জানি, জীবন সবসময় সহজ হবে না; কখনো ভুল বোঝাবুঝি হবে, কখনো মন খারাপ হবে, কখনো দুজনের দিনই ভালো যাবে না। কিন্তু আমি চাই, এমন দিন এলেও আমরা যেন একে অপরের কথা শুনি, একে অপরকে সম্মান করি, আর সমস্যার বদলে একে অপরের হাতটা বেছে নিই।</p>
+    <p>মুক্তা, তোমার নিজের একটা পৃথিবী আছে—তোমার স্বপ্ন, ইচ্ছা, পছন্দ, লক্ষ্য আর ছোট ছোট আনন্দ। আমি চাই তুমি সেগুলো নিয়ে আরও দূর এগিয়ে যাও। নিজের ওপর বিশ্বাস রেখো। কোনোদিন নিজেকে ছোট মনে হলে মনে রেখো, তুমি অনেক কিছু করার যোগ্য। তোমার সাফল্যে আমি আনন্দিত হতে চাই, তোমার নতুন কিছু শেখার গল্প শুনতে চাই, আর তোমার প্রতিটি ছোট জয় উদ্‌যাপন করতে চাই।</p>
+    <p>তোমার মন খারাপের দিনেও তুমি যেন নিজের প্রতি কোমল থাকো। সবসময় শক্ত থাকতে হবে না, সবসময় হাসতে হবে না। কখনো ক্লান্ত লাগলে বিশ্রাম নিও, কষ্ট হলে মনের কথা বলো, আর নিজের যত্ন নিতে ভুলে যেয়ো না। তোমার ভালো থাকা আমার কাছে গুরুত্বপূর্ণ—শুধু আজ নয়, প্রতিদিন।</p>
+    <p>আমি হয়তো সবসময় নিখুঁতভাবে মনের কথা বলতে পারি না। কখনো হয়তো শব্দ কম পড়ে যায়, কখনো বোঝাতে দেরি হয়। তবু আমার চেষ্টাটা সত্যি—তোমাকে গুরুত্ব দেওয়া, তোমার কথা মন দিয়ে শোনা, তোমার অনুভূতিকে সম্মান করা, আর আমাদের সম্পর্কটাকে যত্ন করে আগলে রাখা।</p>
+    <p>আজ তোমার জন্মদিনে আমার সবচেয়ে বড় চাওয়া, তোমার সামনে যেন সুন্দর সুন্দর দরজা খুলে যায়। তোমার স্বপ্নগুলো একদিন বাস্তব হোক, তোমার পরিশ্রম সার্থক হোক, তোমার চারপাশে ভালো মানুষ থাকুক, আর তোমার জীবনে এমন অনেক মুহূর্ত আসুক যেগুলো মনে করলে তুমি নিজেই হেসে উঠবে।</p>
+    <p class="highlight">আর একটা কথা—এই পৃথিবীতে অনেক সুন্দর জিনিস আছে, কিন্তু আমার কাছে তোমার হাসির মতো আপন অনুভূতি খুব কমই আছে। তোমার নামটা আমার কাছে শুধু একটা নাম নয়; এর সঙ্গে জড়িয়ে আছে অনেক কথা, অনেক স্মৃতি, আর আরও অনেক সুন্দর দিনের আশা।</p>
+    <p>শুভ জন্মদিন, আমার প্রিয় মুক্তা। আজকের কেকটা তোমার, আজকের সব আনন্দ তোমার, আর এই ছোট্ট ওয়েবসাইটের প্রতিটি সাজানো মুহূর্তও শুধু তোমার জন্য। তোমার নতুন বছরটা হোক আলো, শান্তি, সাহস, সাফল্য আর ভালোবাসায় ভরা।</p>
+    <p>নিজের মতো থেকো, নিজের স্বপ্নের যত্ন নিও, আর কখনো ভুলে যেয়ো না—তুমি ভীষণ স্পেশাল।</p>
+    <div class="sign">অনেক অনেক ভালোবাসা ও শুভকামনায়,<br><strong>তোমার রাসেল</strong> <span style="color:#d8b66a">♡</span><br><span class="small">“তোমাকে নিয়ে সুন্দর দিনগুলোর অপেক্ষায়…”</span></div>
+   </article>
+  </section>
+
+  <section class="gift-section">
+   <h2 class="section-title">শেষে তোমার জন্য একটা উপহার</h2>
+   <div class="section-sub">ONE LAST LITTLE SURPRISE</div>
+   <p class="gift-hint">বক্সটা খুলে দেখো, মুক্তা। ভেতরে তোমার জন্য কিছু আছে।</p>
+   <div class="gift-stage">
+    <div class="gift-box" id="giftBox" role="button" tabindex="0" aria-label="Open the gift box">
+     <div class="doll">
+      <div class="doll-body">
+       <div class="doll-hair"></div><div class="doll-head"><div class="eye"></div><div class="smile"></div></div>
+       <div class="doll-dress"></div><div class="doll-arm"></div><div class="doll-arm right"></div>
+      </div>
+     </div>
+     <div class="heart-gift" id="heartGift" aria-label="Touch the heart">♡</div>
+     <div class="gift-box-base"></div>
+     <div class="gift-lid"></div><div class="gift-bow"></div>
+    </div>
+   </div>
+   <p class="gift-hint" id="giftHint">প্রথমে Gift Box-এ Touch করো 🎁</p>
+   <button id="openGift" type="button">OPEN MY GIFT 🎁</button>
+   <p class="gift-hint" id="heartHint" style="display:none;margin-top:18px">এবার পুতুলের হাতে থাকা Heart-এ Touch করো ♡</p>
+  </section>
+  <footer>MADE WITH CARE BY RASEL · ONLY FOR MUKTA ♡</footer>
+ </div>
+</main>
+
+<script>
+const unlockAt=new Date("2026-12-01T00:00:00+06:00").getTime();
+const $=id=>document.getElementById(id);
+let unlocked=false;
+function showBirthday(){if(unlocked)return;unlocked=true;$("locked").classList.remove("active");$("birthday").classList.add("active");confetti();}
+function tick(){
+ const left=unlockAt-Date.now();
+ if(left<=0){showBirthday();return;}
+ $("days").textContent=String(Math.floor(left/86400000)).padStart(2,"0");
+ $("hours").textContent=String(Math.floor(left%86400000/3600000)).padStart(2,"0");
+ $("minutes").textContent=String(Math.floor(left%3600000/60000)).padStart(2,"0");
+ $("seconds").textContent=String(Math.floor(left%60000/1000)).padStart(2,"0");
+}
+tick();setInterval(tick,250);
+
+$("cutButton").addEventListener("click",()=>{
+ if($("cake").classList.contains("cut"))return;
+ $("cake").classList.add("cut");
+ $("cakeMessage").textContent="ইচ্ছেটা করে ফেলেছো? এবার কেক কাটার পালা! শুভ জন্মদিন, মুক্তা! ♡";
+ $("cutButton").textContent="HAPPY BIRTHDAY MUKTA ♡";
+ $("cutButton").disabled=true;confetti();
+});
+
+function openGift(){
+ if($("giftBox").classList.contains("open"))return;
+ $("giftBox").classList.add("open");
+ $("giftHint").textContent="তোমার জন্য ছোট্ট একটা পুতুল! এবার ওর Heart-এ Touch করো।";
+ $("heartHint").style.display="block";
+ $("openGift").textContent="GIFT OPENED ♡";$("openGift").disabled=true;
+}
+$("openGift").addEventListener("click",openGift);
+$("giftBox").addEventListener("click",e=>{if(!e.target.closest("#heartGift"))openGift();});
+$("giftBox").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openGift();}});
+$("heartGift").addEventListener("click",e=>{
+ e.stopPropagation();
+ if(!$("giftBox").classList.contains("open")){openGift();return;}
+ $("heartGift").textContent="♥";
+ $("giftHint").textContent="এই ছোট্ট Heart-টা তোমার জন্য, মুক্তা। ♡";
+ $("heartHint").textContent="তোমার জন্য ঝরে পড়ুক একগুচ্ছ ফুল! 🌸";
+ flowerRain();
+});
+
+function flowerRain(){
+ const flowers=["🌸","🌷","🌹","🌼","💮","🌺"];
+ for(let i=0;i<95;i++){
+  const f=document.createElement("span");f.className="flower";
+  f.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+  f.style.left=Math.random()*100+"vw";
+  f.style.setProperty("--drift",(Math.random()*180-90)+"px");
+  f.style.animationDuration=(3+Math.random()*4)+"s";
+  f.style.animationDelay=(Math.random()*1.8)+"s";
+  f.style.fontSize=(17+Math.random()*19)+"px";
+  document.body.appendChild(f);setTimeout(()=>f.remove(),8500);
+ }
+}
+function confetti(){
+ const pieces=["✦","✧","·","❋"];
+ for(let i=0;i<55;i++){
+  const bit=document.createElement("span");bit.className="flower";
+  bit.textContent=pieces[Math.floor(Math.random()*pieces.length)];
+  bit.style.left=Math.random()*100+"vw";bit.style.color=Math.random()>.5?"#e8d18f":"#e7e9f0";
+  bit.style.setProperty("--drift",(Math.random()*140-70)+"px");
+  bit.style.animationDuration=(2.8+Math.random()*2)+"s";
+  document.body.appendChild(bit);setTimeout(()=>bit.remove(),6000);
+ }
+}
+const stars=$("stars");
+for(let i=0;i<90;i++){const s=document.createElement("i");s.className="star";s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";s.style.animationDelay=Math.random()*3+"s";stars.appendChild(s);}
+</script>
+</body>
+</html>
